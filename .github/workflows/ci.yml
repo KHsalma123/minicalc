@@ -8,6 +8,7 @@ on:
     branches: ["main"]
 
 jobs:
+
   build-and-test:
     name: Build and Test
     runs-on: ubuntu-latest
@@ -65,10 +66,25 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v5
 
+      # Scan 1: Filesystem and project dependencies
       - name: Run Trivy filesystem scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: 'fs'
           scan-ref: '.'
+          severity: 'HIGH,CRITICAL'
+          exit-code: '0'
+
+      # Build Docker image
+      - name: Build Docker image
+        run: docker build -t minicalc:ci .
+
+      # Scan 2: Docker image vulnerabilities
+      - name: Run Trivy Docker image scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: 'image'
+          image-ref: 'minicalc:ci'
+          scanners: 'vuln'
           severity: 'HIGH,CRITICAL'
           exit-code: '0'
