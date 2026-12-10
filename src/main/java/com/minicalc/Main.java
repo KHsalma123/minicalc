@@ -26,7 +26,7 @@ public class Main {
                     case "/" -> calc.divide(a, b);
                     default -> throw new IllegalArgumentException("Opérateur inconnu : " + op);
                 };
-                System.out.println("Résultat : " + result);
+                System.out.println("Résultat de MiniCalc v2 : " + result);
             } catch (ArithmeticException | IllegalArgumentException e) {
                 System.out.println("Erreur : " + e.getMessage());
             }
